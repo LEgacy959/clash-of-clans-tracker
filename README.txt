@@ -1,7 +1,8 @@
 FLAGGENFIEBER — DAS LÄNDER-QUIZ
 
-Flaggenfieber ist ein eigenständiges, deutschsprachiges Browser-Quiz. Erkenne
-die Flaggen von 195 Ländern, sammle Punkte und übe deine Fehler später erneut.
+Flaggenfieber ist ein deutschsprachiges Browser-Quiz mit React, TypeScript und
+Tailwind CSS. Erkenne die Flaggen von 195 Ländern, sammle Punkte und übe deine
+Fehler später erneut.
 
 SPIELMODI
 - Alle Flaggen sowie Europa, Asien, Afrika, Nordamerika, Südamerika und Ozeanien
@@ -10,10 +11,14 @@ SPIELMODI
 - 10 Fragen und ein täglich neu zusammengestelltes Quiz
 - Lernmodus für zuvor falsch beantwortete Länder
 
-SPIELEN
-Öffne index.html direkt in einem aktuellen Browser oder veröffentliche die
-Dateien index.html, app.js und style.css gemeinsam auf einem statischen Webhost.
-Es sind weder Installation noch Build-Schritt oder Server erforderlich.
+ENTWICKLUNG UND BUILD
+Voraussetzung: Node.js 20.19+ oder 22.12+.
+
+1. npm install
+2. npm run dev
+
+Für einen Produktionsbuild npm run build ausführen. Die fertige Website wird in
+dist/ erstellt und kann auf einem statischen Webhost veröffentlicht werden.
 
 Ländernamen werden lokal aus den ISO-3166-1-Alpha-2-Ländercodes über die
 Sprachfunktionen des Browsers erzeugt. Die Flaggenbilder kommen von FlagCDN

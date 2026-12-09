@@ -1,3 +1,4 @@
+@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -197,6 +198,8 @@ h1, h2, h3, p { margin-top: 0; }
 .result-stats strong { font: 700 16px 'Manrope', sans-serif; }
 .result-actions { display: flex; justify-content: center; gap: 9px; margin-top: 18px; }
 .settings-dialog { width: min(450px, calc(100% - 28px)); padding: 0; overflow: visible; border: 1px solid var(--line-bright); border-radius: 17px; color: var(--text); background: #141d2b; box-shadow: 0 24px 90px rgba(0,0,0,.55); }
+.settings-backdrop { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: 14px; background: rgba(3,6,12,.73); backdrop-filter: blur(7px); }
+.settings-backdrop .settings-dialog { position: relative; margin: 0; }
 .settings-dialog::backdrop { background: rgba(3,6,12,.73); backdrop-filter: blur(7px); }
 .settings-card { padding: 22px; }
 .settings-heading { display: flex; align-items: start; justify-content: space-between; margin-bottom: 12px; }
