@@ -3,8 +3,8 @@
 
   const STORE_KEY = 'flaggenfieber-save-v1';
   const REGION_CODES = {
-    Afrika: 'DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG UG ZM ZW'.split(' '),
-    Asien: 'AF AM AZ BH BD BT BN KH CN GE IN ID IR IQ IL JP JO KZ KW KG LA LB MY MV MN MM NP KP OM PK PS PH QA SA SG KR LK SY TJ TH TL TR TM AE UZ VN YE'.split(' '),
+    Afrika: 'DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW'.split(' '),
+    Asien: 'AF AM AZ BH BD BT BN KH CN CY GE IN ID IR IQ IL JP JO KZ KW KG LA LB MY MV MN MM NP KP OM PK PS PH QA SA SG KR LK SY TJ TH TL TR TM AE UZ VN YE'.split(' '),
     Europa: 'AL AD AT BY BE BA BG HR CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT MD MC ME MK NL NO PL PT RO RU SM RS SK SI ES SE CH UA GB VA'.split(' '),
     Nordamerika: 'AG BS BB BZ CA CR CU DM DO SV GD GT HT HN JM MX NI PA KN LC VC TT US'.split(' '),
     Südamerika: 'AR BO BR CL CO EC GY PY PE SR UY VE'.split(' '),
@@ -295,7 +295,6 @@
     elements.resultArea.classList.add('hidden');
     if (setup.kind === 'time') startTimer();
     loadNextQuestion();
-    if (state.preferences.choices) elements.choiceGrid.focus?.();
   }
 
   function difficultyName(difficulty) {
@@ -353,7 +352,7 @@
     elements.continueButton.classList.add('hidden');
     elements.answerInput.value = '';
     elements.answerInput.disabled = false;
-    $('submitButton')?.removeAttribute('disabled');
+    $('submitButton').disabled = false;
     $('flagFallback').classList.add('hidden');
     elements.flagImage.classList.remove('hidden');
     elements.flagImage.alt = `Flagge von ${round.current.name}`;
@@ -365,7 +364,7 @@
 
   function renderAnswerOptions(correctCountry) {
     const round = state.round;
-    const available = round.pool.filter(country => country.code !== correctCountry.code);
+    const available = (round.pool.length >= 4 ? round.pool : countries).filter(country => country.code !== correctCountry.code);
     const distractors = shuffled(available).slice(0, 3);
     const choices = shuffled([correctCountry, ...distractors]);
     $('countrySuggestions').replaceChildren();
@@ -438,6 +437,7 @@
       ? `🔥 ${round.streak}er-Streak! Bleib im Lauf für Bonuspunkte.`
       : 'Weiter geht’s – die nächste Flagge wartet.';
     elements.answerInput.disabled = true;
+    $('submitButton').disabled = true;
     elements.choiceGrid.querySelectorAll('button').forEach(button => {
       button.disabled = true;
       if (button.textContent === country.name) button.classList.add('correct');

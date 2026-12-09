@@ -154,8 +154,8 @@ h1, h2, h3, p { margin-top: 0; }
 .streak-text { min-height: 18px; margin: 0; color: #8d99ad; font-size: 11px; }
 .flag-card { position: relative; width: min(500px, 100%); height: 265px; display: grid; place-items: center; margin: 24px auto 19px; overflow: hidden; border: 1px solid rgba(160,177,212,.18); border-radius: 18px; background: radial-gradient(ellipse at 50% 43%, rgba(59,73,109,.42), rgba(18,26,40,.75) 73%); box-shadow: 0 20px 55px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.045); }
 .flag-glow { position: absolute; top: 40%; left: 50%; width: 340px; height: 180px; transform: translate(-50%,-50%); border-radius: 50%; background: rgba(121,101,238,.12); filter: blur(55px); }
-.flag-image-wrap { position: relative; z-index: 1; width: min(370px, 76%); aspect-ratio: 4/3; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.13); border-radius: 8px; background: #192334; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
-.flag-image-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.flag-image-wrap { position: relative; z-index: 1; width: min(370px, 76%); aspect-ratio: 4/3; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.13); border-radius: 8px; background: #e8ebf0; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+.flag-image-wrap img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .flag-fallback { font-size: 100px; }
 .flag-caption { position: absolute; z-index: 1; bottom: 14px; display: flex; align-items: center; gap: 7px; color: #7f8ba0; font: 700 8px 'Manrope', sans-serif; letter-spacing: 1.2px; }
 .flag-caption .live-dot { width: 5px; height: 5px; }
